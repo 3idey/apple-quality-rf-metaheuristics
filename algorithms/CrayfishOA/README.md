@@ -5,7 +5,7 @@ Part of a team project comparing five recent metaheuristics from MEALPY on the s
 the Crayfish Optimization Algorithm (Jia, Rao, Wen & Mirjalili, 2023, *Artificial Intelligence Review* 56(Suppl 2),
 1919–1979, https://doi.org/10.1007/s10462-023-10567-4), implemented as MEALPY's `OriginalCrayfishOA`.
 
-All settings follow the team's shared methodology (`docs/SC_Tasks.pdf`):
+All settings follow the team's shared methodology:
 - **Split:** 70/15/15, stratified, `random_state=42`.
 - **Search space:** four integer hyperparameters (`n_estimators` 50–300, `max_depth` 3–30, `min_samples_split` 2–20, `min_samples_leaf` 1–10).
 - **Fitness:** `1 − F1-macro` on the validation set.
@@ -18,13 +18,12 @@ All settings follow the team's shared methodology (`docs/SC_Tasks.pdf`):
 notebook/  CrayfishOA_RF_Optimization.ipynb   full write-up: literature review → analysis (Stages 1–8)
 src/       crayfish_lib.py                    shared code; PROJECT_ROOT and all paths are defined here
            run_experiments.py                 resumable runner for the 10 runs
-data/      apple_quality.csv                  dataset (not included in the zip)
+data/      (apple_quality.csv is read from the repository's top-level data/ folder)
            split_indices.json                 train/val/test row indices (= original A_id)
 results/   CrayfishOA_*.csv, Baseline_test_results.csv   required output tables
            CrayfishOA_test_predictions.npy, Baseline_test_predictions.npy   saved test predictions
 figures/   CrayfishOA_*.png                   convergence, boxplot, execution time, corner share
 raw_runs/  per-run evaluation logs + summaries, run.log, environment.json
-docs/      SC_Tasks.pdf                       team task description
 requirements.txt                              exact package versions
 ```
 

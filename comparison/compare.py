@@ -1,4 +1,4 @@
-"""Task 6: collect the five members' results and compare the algorithms.
+"""Task 6: collect every member's results and compare the six algorithms.
 
 Run from the repository root:
 
@@ -25,7 +25,7 @@ ALGO_DIR = ROOT / "algorithms"
 OUT = ROOT / "comparison" / "results"
 FIG = ROOT / "comparison" / "figures"
 
-ALGOS = ["SBOA", "MGOA", "RIME", "GMO", "KOA"]
+ALGOS = ["SBOA", "MGOA", "CrayfishOA", "GMO", "KOA", "RIME"]
 SEEDS = [42, 100, 123, 202, 456, 789, 1010, 2024, 3030, 4040]
 BUDGET = 1530
 ALPHA = 0.05
@@ -34,11 +34,12 @@ ALPHA = 0.05
 # values equal, so they count as ties instead of tiny differences.
 DECIMALS = 6
 HP = ["n_estimators", "max_depth", "min_samples_split", "min_samples_leaf"]
-COLORS = dict(SBOA="#1f77b4", MGOA="#ff7f0e", RIME="#2ca02c", GMO="#d62728", KOA="#9467bd")
+COLORS = dict(SBOA="#1f77b4", MGOA="#ff7f0e", CrayfishOA="#8c564b", GMO="#d62728", KOA="#9467bd", RIME="#2ca02c")
 
 RESULT_FILES = {
     "SBOA": "SBOA/results",
     "MGOA": "MGOA/results",
+    "CrayfishOA": "CrayfishOA/results",
     "RIME": "RIME/results",
     "GMO": "GMO/results",
     "KOA": "KOA/results/KOA",
@@ -46,6 +47,7 @@ RESULT_FILES = {
 BASELINE_FILES = {
     "SBOA": "SBOA/results/Baseline_results.csv",
     "MGOA": "MGOA/results/Baseline_results.csv",
+    "CrayfishOA": "CrayfishOA/results/Baseline_results.csv",
     "RIME": "RIME/results/Baseline_results.csv",
     "GMO": "GMO/results/Baseline_results.csv",
     "KOA": "KOA/results/Baseline/Baseline_results.csv",
@@ -252,7 +254,7 @@ def main():
     plt.close(fig)
 
     def bar(values, errors, ylabel, title, fname, ylim=None, fmt="{:.4f}"):
-        fig, ax = plt.subplots(figsize=(8, 5))
+        fig, ax = plt.subplots(figsize=(10, 5))
         bars = ax.bar(ALGOS, values, yerr=errors, capsize=4, color=[COLORS[a] for a in ALGOS], alpha=0.8)
         for b_, v, e in zip(bars, values, errors):
             ax.annotate(fmt.format(v), (b_.get_x() + b_.get_width() / 2, v + e), ha="center", va="bottom",
@@ -277,7 +279,7 @@ def main():
         "fig4_validation_f1.png", ylim=(0.865, 0.885))
 
     # Figure 5: final test accuracy and F1
-    fig, ax = plt.subplots(figsize=(9, 5))
+    fig, ax = plt.subplots(figsize=(10, 5))
     xi = np.arange(len(ALGOS))
     w = 0.38
     for off, col, lab in [(-w / 2, "Test Accuracy", "Test Accuracy"), (w / 2, "Test F1-Macro", "Test F1-Macro")]:

@@ -26,6 +26,8 @@ RESULTS_DIR = PROJECT_ROOT / "results"    # required CSV outputs + saved test pr
 FIGURES_DIR = PROJECT_ROOT / "figures"    # PNG plots
 RAW_RUNS_DIR = PROJECT_ROOT / "raw_runs"  # per-run logs/summaries, runner log
 DATA_CSV = DATA_DIR / "apple_quality.csv"
+if not DATA_CSV.exists():  # in the team repository the dataset sits in data/ at the root
+    DATA_CSV = PROJECT_ROOT.parents[1] / "data" / "apple_quality.csv"
 
 ALGORITHM = "CrayfishOA"
 SEEDS = [42, 100, 123, 202, 456, 789, 1010, 2024, 3030, 4040]
