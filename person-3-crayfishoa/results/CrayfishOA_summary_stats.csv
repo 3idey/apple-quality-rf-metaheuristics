@@ -1,0 +1,2 @@
+Algorithm,Best Fitness,Average Fitness,Worst Fitness,Std Fitness,Average Validation F1-Macro,Average Validation Accuracy,Average Execution Time
+CrayfishOA,0.12500034722318676,0.12650754560081276,0.13000577803457936,0.0018335073342565812,0.8734924543991873,0.8734999999999999,288.9890989294001

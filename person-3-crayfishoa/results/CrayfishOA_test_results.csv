@@ -1,0 +1,2 @@
+Algorithm,Selected Run,Test Accuracy,Test F1-Macro,n_estimators,max_depth,min_samples_split,min_samples_leaf
+CrayfishOA,1,0.865,0.8647652173913043,62,22,2,2
