@@ -1,0 +1,82 @@
+[14:11:00] start: pop=30 epoch=50 max_fe=1530 outdir=results env={'python': '3.12.16', 'mealpy': '3.1.0', 'mealpy_commit': '46b9850bdd6949a992372d03ed280b6302807d8d', 'scikit-learn': '1.10.0', 'numpy': '2.5.5', 'pandas': '3.1.2', 'platform': 'Linux-7.3.5-200.fc44.x86_64-x86_64-with-glibc2.43', 'cpu_count': 8}
+[14:11:00] run  1 (seed 42): started
+    run  1 iter   0/50  evals   30  best fitness 0.136705  (     9s)
+    run  1 iter  10/50  evals  330  best fitness 0.128342  (    85s)
+    run  1 iter  20/50  evals  630  best fitness 0.125000  (   130s)
+    run  1 iter  30/50  evals  930  best fitness 0.125000  (   169s)
+    run  1 iter  40/50  evals 1230  best fitness 0.125000  (   207s)
+    run  1 iter  50/50  evals 1530  best fitness 0.125000  (   249s)
+[14:15:09] run  1 (seed 42): done in 249.4s, 1530 evals, best fitness 0.125000 (F1 0.875000), params {'n_estimators': 62, 'max_depth': 22, 'min_samples_split': 2, 'min_samples_leaf': 2}, corner share 41.8%
+[14:15:09] run  2 (seed 100): started
+    run  2 iter   0/50  evals   30  best fitness 0.135009  (    11s)
+    run  2 iter  10/50  evals  330  best fitness 0.125017  (    68s)
+    run  2 iter  20/50  evals  630  best fitness 0.125017  (   113s)
+    run  2 iter  30/50  evals  930  best fitness 0.125017  (   152s)
+    run  2 iter  40/50  evals 1230  best fitness 0.125017  (   188s)
+    run  2 iter  50/50  evals 1530  best fitness 0.125017  (   221s)
+[14:18:50] run  2 (seed 100): done in 220.7s, 1530 evals, best fitness 0.125017 (F1 0.874983), params {'n_estimators': 50, 'max_depth': 26, 'min_samples_split': 10, 'min_samples_leaf': 1}, corner share 36.5%
+[14:18:50] run  3 (seed 123): started
+    run  3 iter   0/50  evals   30  best fitness 0.131685  (     8s)
+    run  3 iter  10/50  evals  330  best fitness 0.131670  (    73s)
+    run  3 iter  20/50  evals  630  best fitness 0.128337  (   132s)
+    run  3 iter  30/50  evals  930  best fitness 0.126679  (   193s)
+    run  3 iter  40/50  evals 1230  best fitness 0.126679  (   260s)
+    run  3 iter  50/50  evals 1530  best fitness 0.126679  (   325s)
+[14:24:15] run  3 (seed 123): done in 324.7s, 1530 evals, best fitness 0.126679 (F1 0.873321), params {'n_estimators': 199, 'max_depth': 22, 'min_samples_split': 2, 'min_samples_leaf': 1}, corner share 48.7%
+[14:24:15] run  4 (seed 202): started
+    run  4 iter   0/50  evals   30  best fitness 0.140039  (     9s)
+    run  4 iter  10/50  evals  330  best fitness 0.131670  (    91s)
+    run  4 iter  20/50  evals  630  best fitness 0.128351  (   155s)
+    run  4 iter  30/50  evals  930  best fitness 0.128342  (   202s)
+    run  4 iter  40/50  evals 1230  best fitness 0.128342  (   245s)
+    run  4 iter  50/50  evals 1530  best fitness 0.128342  (   286s)
+[14:29:01] run  4 (seed 202): done in 285.9s, 1530 evals, best fitness 0.128342 (F1 0.871658), params {'n_estimators': 51, 'max_depth': 23, 'min_samples_split': 4, 'min_samples_leaf': 1}, corner share 39.2%
+[14:29:01] run  5 (seed 456): started
+    run  5 iter   0/50  evals   30  best fitness 0.138337  (     9s)
+    run  5 iter  10/50  evals  330  best fitness 0.128337  (    53s)
+    run  5 iter  20/50  evals  630  best fitness 0.128337  (    91s)
+    run  5 iter  30/50  evals  930  best fitness 0.128334  (   131s)
+    run  5 iter  40/50  evals 1230  best fitness 0.128334  (   169s)
+    run  5 iter  50/50  evals 1530  best fitness 0.128334  (   207s)
+[14:32:28] run  5 (seed 456): done in 206.5s, 1530 evals, best fitness 0.128334 (F1 0.871666), params {'n_estimators': 60, 'max_depth': 30, 'min_samples_split': 2, 'min_samples_leaf': 2}, corner share 45.0%
+[14:32:28] run  6 (seed 789): started
+    run  6 iter   0/50  evals   30  best fitness 0.135018  (    10s)
+    run  6 iter  10/50  evals  330  best fitness 0.130006  (    99s)
+    run  6 iter  20/50  evals  630  best fitness 0.130006  (   178s)
+    run  6 iter  30/50  evals  930  best fitness 0.126679  (   257s)
+    run  6 iter  40/50  evals 1230  best fitness 0.126679  (   331s)
+    run  6 iter  50/50  evals 1530  best fitness 0.126679  (   399s)
+[14:39:06] run  6 (seed 789): done in 398.7s, 1530 evals, best fitness 0.126679 (F1 0.873321), params {'n_estimators': 199, 'max_depth': 22, 'min_samples_split': 2, 'min_samples_leaf': 1}, corner share 48.1%
+[14:39:06] run  7 (seed 1010): started
+    run  7 iter   0/50  evals   30  best fitness 0.133387  (    11s)
+    run  7 iter  10/50  evals  330  best fitness 0.131685  (   137s)
+    run  7 iter  20/50  evals  630  best fitness 0.130013  (   248s)
+    run  7 iter  30/50  evals  930  best fitness 0.130006  (   332s)
+    run  7 iter  40/50  evals 1230  best fitness 0.130006  (   433s)
+    run  7 iter  50/50  evals 1530  best fitness 0.130006  (   531s)
+[14:47:57] run  7 (seed 1010): done in 530.9s, 1530 evals, best fitness 0.130006 (F1 0.869994), params {'n_estimators': 200, 'max_depth': 30, 'min_samples_split': 2, 'min_samples_leaf': 1}, corner share 43.6%
+[14:47:57] run  8 (seed 2024): started
+    run  8 iter   0/50  evals   30  best fitness 0.135063  (    10s)
+    run  8 iter  10/50  evals  330  best fitness 0.125000  (    60s)
+    run  8 iter  20/50  evals  630  best fitness 0.125000  (   100s)
+    run  8 iter  30/50  evals  930  best fitness 0.125000  (   140s)
+    run  8 iter  40/50  evals 1230  best fitness 0.125000  (   181s)
+    run  8 iter  50/50  evals 1530  best fitness 0.125000  (   221s)
+[14:51:38] run  8 (seed 2024): done in 221.0s, 1530 evals, best fitness 0.125000 (F1 0.875000), params {'n_estimators': 68, 'max_depth': 15, 'min_samples_split': 4, 'min_samples_leaf': 2}, corner share 40.5%
+[14:51:38] run  9 (seed 3030): started
+    run  9 iter   0/50  evals   30  best fitness 0.133357  (    12s)
+    run  9 iter  10/50  evals  330  best fitness 0.125017  (    72s)
+    run  9 iter  20/50  evals  630  best fitness 0.125017  (   109s)
+    run  9 iter  30/50  evals  930  best fitness 0.125017  (   145s)
+    run  9 iter  40/50  evals 1230  best fitness 0.125009  (   182s)
+    run  9 iter  50/50  evals 1530  best fitness 0.125009  (   219s)
+[14:55:18] run  9 (seed 3030): done in 219.3s, 1530 evals, best fitness 0.125009 (F1 0.874991), params {'n_estimators': 69, 'max_depth': 30, 'min_samples_split': 10, 'min_samples_leaf': 1}, corner share 42.7%
+[14:55:18] run 10 (seed 4040): started
+    run 10 iter   0/50  evals   30  best fitness 0.131670  (    11s)
+    run 10 iter  10/50  evals  330  best fitness 0.125017  (    56s)
+    run 10 iter  20/50  evals  630  best fitness 0.125009  (    99s)
+    run 10 iter  30/50  evals  930  best fitness 0.125009  (   145s)
+    run 10 iter  40/50  evals 1230  best fitness 0.125009  (   188s)
+    run 10 iter  50/50  evals 1530  best fitness 0.125009  (   233s)
+[14:59:11] run 10 (seed 4040): done in 232.7s, 1530 evals, best fitness 0.125009 (F1 0.874991), params {'n_estimators': 70, 'max_depth': 25, 'min_samples_split': 10, 'min_samples_leaf': 1}, corner share 38.7%
+[14:59:11] finished: 10 run summaries in results

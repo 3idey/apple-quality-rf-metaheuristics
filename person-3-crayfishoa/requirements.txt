@@ -1,0 +1,15 @@
+# Person 3 - CrayfishOA RF tuning. Python 3.12.16 (uv venv). Install: uv pip install -r requirements.txt
+# MEALPY pinned to commit 46b9850 (reports version 3.1.0); PyPI 3.0.3 lacks OriginalCrayfishOA
+mealpy @ git+https://github.com/thieu1995/mealpy.git@46b9850bdd6949a992372d03ed280b6302807d8d
+ipykernel==7.4.0
+joblib==1.6.0
+jupyter==1.1.1
+jupyterlab==4.7.0
+matplotlib==3.11.2
+notebook==7.7.0
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+scipy==1.18.1
+threadpoolctl==3.8.0
+tqdm==4.70.1

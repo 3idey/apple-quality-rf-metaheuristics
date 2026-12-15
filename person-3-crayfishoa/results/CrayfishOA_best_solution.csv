@@ -1,0 +1,2 @@
+Algorithm,Best Run,Best Seed,Best Fitness,Best Validation F1-Macro,Best Validation Accuracy,n_estimators,max_depth,min_samples_split,min_samples_leaf
+CrayfishOA,1,42,0.12500034722318676,0.8749996527768132,0.875,62,22,2,2
