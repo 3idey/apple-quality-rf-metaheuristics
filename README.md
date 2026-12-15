@@ -13,6 +13,8 @@ This is a Soft Computing team project. Six recent metaheuristics from the [MEALP
 
 The comparison of all six algorithms (Task 6) is in [comparison](comparison).
 
+Slides: [3idey.github.io/apple-quality-rf-metaheuristics](https://3idey.github.io/apple-quality-rf-metaheuristics/) (source in [presentation](presentation), rebuilt with `python presentation/build.py`).
+
 ## Main findings
 
 Every algorithm improved Validation F1-Macro over the default Random Forest, by 0.013 to 0.020. On the Test set, five of them also beat their baseline, by 0.0017 to 0.0100 in F1-Macro. CrayfishOA did not: its best model scored 0.0017 below its baseline on Test.

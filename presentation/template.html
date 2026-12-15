@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuning a Random Forest with six metaheuristics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f5f2ea;
+  --ink: #1c1b19;
+  --muted: #6d685f;
+  --rule: #d8d2c5;
+  --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #2a2926; overflow: hidden; }
+body { font-family: var(--sans); color: var(--ink); }
+
+.deck { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: center center; }
+.slide {
+  position: absolute; inset: 0; background: var(--paper);
+  padding: 64px 80px 56px; display: none; flex-direction: column;
+}
+.slide.on { display: flex; }
+.slide.mid { justify-content: center; padding-bottom: 90px; }
+
+.run { position: absolute; top: 26px; left: 80px; right: 80px; display: flex; justify-content: space-between;
+  font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.run b { font-weight: 500; color: var(--ink); }
+
+h1 { font-family: var(--serif); font-weight: 700; font-size: 64px; line-height: 1.04; letter-spacing: -.015em; }
+h2 { font-family: var(--serif); font-weight: 600; font-size: 38px; line-height: 1.12; letter-spacing: -.01em;
+  max-width: 1000px; margin-bottom: 28px; }
+h3 { font-family: var(--sans); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 10px; }
+p, li { font-size: 21px; line-height: 1.45; }
+p + p { margin-top: 14px; }
+.lede { font-family: var(--serif); font-size: 26px; line-height: 1.38; max-width: 900px; }
+.small { font-size: 16px; }
+.muted { color: var(--muted); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+{{ALGO_CSS}}
+em { font-style: normal; font-weight: 600; }
+
+.row { display: flex; gap: 56px; align-items: flex-start; flex: 1; min-height: 0; }
+.col { flex: 1; min-width: 0; }
+.narrow { flex: 0 0 300px; }
+.foot { margin-top: auto; font-size: 15px; color: var(--muted); padding-top: 14px; border-top: 1px solid var(--rule); }
+ul.plain { list-style: none; }
+ul.plain li { padding: 10px 0; border-top: 1px solid var(--rule); }
+ul.plain li:last-child { border-bottom: 1px solid var(--rule); }
+
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); }
+.facts > div { padding: 18px 24px 22px 0; border-bottom: 1px solid var(--rule); }
+.facts .big { font-family: var(--serif); font-size: 44px; font-weight: 600; line-height: 1; }
+.facts .lbl { font-size: 15px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+
+table.data { border-collapse: collapse; width: 100%; font-size: 18px; }
+table.data th, table.data td { padding: 9px 14px 9px 0; text-align: left; border-bottom: 1px solid var(--rule); }
+table.data thead th { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); border-bottom: 2px solid var(--ink); }
+table.data tbody th { font-weight: 500; }
+table.data td.num { text-align: right; }
+table.data thead th:nth-child(n+3) { text-align: right; }
+table.data .best { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+table.data tr.hl th { font-weight: 600; }
+table.data tr.muted th, table.data tr.muted td { color: var(--muted); }
+table.data.small { font-size: 16px; }
+table.data.small thead th:nth-child(n+2) { text-align: right; }
+
+.algos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; border-top: 2px solid var(--ink); }
+.algos > div { padding: 18px 0 20px; border-bottom: 1px solid var(--rule); }
+.algos .name { font-family: var(--serif); font-size: 27px; font-weight: 600; }
+.algos .yr { font-family: var(--mono); font-size: 14px; color: var(--muted); margin-left: 8px; }
+.algos .what { font-size: 17px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+.flow { display: flex; align-items: stretch; gap: 0; margin-top: 6px; }
+.flow > div { flex: 1; padding: 18px 20px 20px; border-top: 2px solid var(--ink); position: relative; }
+.flow > div + div { border-left: 1px solid var(--rule); }
+.flow .n { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.flow .t { font-family: var(--serif); font-size: 23px; font-weight: 600; margin: 6px 0 8px; line-height: 1.2; }
+.flow .d { font-size: 16px; color: var(--muted); line-height: 1.4; }
+
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
+.three > div { border-top: 2px solid var(--ink); padding-top: 16px; }
+.three .t { font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1.2; margin-bottom: 12px; }
+.three p { font-size: 20px; color: #3d3a35; }
+
+.title-slide { justify-content: flex-end; padding-bottom: 80px; }
+.title-slide .kicker { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 28px; }
+.title-slide .sub { font-family: var(--serif); font-size: 26px; color: #3d3a35; margin-top: 26px; max-width: 900px; }
+.title-slide .names { margin-top: 56px; display: flex; gap: 34px; font-size: 16px; color: var(--muted);
+  border-top: 1px solid var(--rule); padding-top: 16px; }
+
+.verdict { display: grid; grid-template-columns: 260px 1fr; border-top: 2px solid var(--ink); }
+.verdict > div { padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 20px; line-height: 1.4; }
+.verdict .k { font-family: var(--serif); font-weight: 600; font-size: 24px; }
+
+.algo h2 { font-size: 33px; max-width: 1100px; margin-bottom: 22px; }
+.algo h2::before { content: ""; display: block; width: 44px; height: 4px; background: var(--c); margin-bottom: 18px; }
+.algo ul.plain li { font-size: 18px; line-height: 1.42; padding: 9px 0; }
+.algo .note { font-size: 17px; margin-top: 16px; padding-left: 14px; border-left: 3px solid var(--c); color: #3d3a35; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); margin-top: 14px; }
+.stats > div { padding: 9px 10px 10px 0; border-bottom: 1px solid var(--rule); }
+.stats .k { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.stats .v { font-size: 21px; margin-top: 3px; color: var(--ink); }
+.stats .s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+svg { display: block; overflow: visible; font-family: var(--sans); }
+svg .num { font-family: var(--mono); }
+
+.page { position: absolute; bottom: 22px; right: 80px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.bar { position: fixed; left: 0; bottom: 0; height: 3px; background: var(--ink); transition: width .2s; }
+.hint { position: fixed; bottom: 10px; left: 14px; font-size: 12px; color: #8b867c; font-family: var(--sans); }
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html, body { background: none; overflow: visible; height: auto; }
+  .deck { position: static; transform: none !important; width: auto; height: auto; }
+  .slide { display: flex !important; position: relative; width: 1280px; height: 720px; page-break-after: always; }
+  .bar, .hint { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide title-slide">
+  <div class="kicker">Soft Computing &middot; Team project</div>
+  <h1>Tuning a Random Forest<br>with six metaheuristics</h1>
+  <p class="sub">Which search method finds the best hyperparameters for an apple-quality classifier, given the same data, the same budget and the same seeds?</p>
+  <div class="names"><span class="c-SBOA">SBOA</span><span class="c-MGOA">MGOA</span><span class="c-CrayfishOA">CrayfishOA</span><span class="c-GMO">GMO</span><span class="c-KOA">KOA</span><span class="c-RIME">RIME</span><span style="margin-left:auto">MEALPY 3.1.0</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide mid">
+  <div class="run"><span>The problem</span><b>Apple Quality</b></div>
+  <h2>Each apple is described by seven measurements, and the model has to say whether it is good or bad.</h2>
+  <div class="facts">
+    <div><div class="big num">4,000</div><div class="lbl">apples after removing a text footer row and the ID column</div></div>
+    <div><div class="big num">2,004 / 1,996</div><div class="lbl">good / bad, so the classes are almost balanced</div></div>
+    <div><div class="big num">7</div><div class="lbl">Size, Weight, Sweetness, Crunchiness, Juiciness, Ripeness, Acidity</div></div>
+  </div>
+  <p style="margin-top:34px" class="lede">The model is a Random Forest. With the team's starting settings it scores about 0.86 F1 on validation. The question is how much a search over its settings can add.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="run"><span>The search space</span><b>Four integers</b></div>
+  <h2>We tune four settings. Each candidate costs one forest fit, so the search has to be economical.</h2>
+  <div class="row">
+    <div class="col">
+      <table class="data">
+        <thead><tr><th>Hyperparameter</th><th>What it controls</th><th>Range</th><th>Baseline</th></tr></thead>
+        <tbody>
+          <tr><th class="num">n_estimators</th><td>number of trees</td><td class="num">50 to 300</td><td class="num">200</td></tr>
+          <tr><th class="num">max_depth</th><td>how deep a tree may grow</td><td class="num">3 to 30</td><td class="num">11</td></tr>
+          <tr><th class="num">min_samples_split</th><td>samples needed to split a node</td><td class="num">2 to 20</td><td class="num">5</td></tr>
+          <tr><th class="num">min_samples_leaf</th><td>samples required in a leaf</td><td class="num">1 to 10</td><td class="num">3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="narrow">
+      <h3>Size of the space</h3>
+      <p class="num" style="font-size:19px">251 &times; 28 &times; 19 &times; 10</p>
+      <p style="font-family:var(--serif);font-size:40px;font-weight:600;margin-top:4px">&asymp; 1.3 million</p>
+      <p class="small muted" style="margin-top:22px">Each algorithm gets 1,530 fits per run, about 0.1% of the space.</p>
+      <h3 style="margin-top:30px">Fitness to minimize</h3>
+      <p class="num" style="font-size:19px">1 &minus; F1-Macro (validation)</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide mid">
+  <div class="run"><span>Shared protocol</span><b>Same rules for every algorithm</b></div>
+  <h2>One run, start to finish</h2>
+  {{SPLIT_BAR}}
+  <p class="small muted" style="margin:6px 0 26px">Stratified split, random_state = 42. The Test set is not touched until the very end.</p>
+  <div class="flow">
+    <div><div class="n">01</div><div class="t">30 random settings</div><div class="d">The initial population, each one scored on Validation.</div></div>
+    <div><div class="n">02</div><div class="t">50 iterations</div><div class="d">Every member proposes a new setting each iteration. 30 + 50 &times; 30 = 1,530 fits.</div></div>
+    <div><div class="n">03</div><div class="t">10 seeds</div><div class="d">42, 100, 123, 202, 456, 789, 1010, 2024, 3030, 4040, the same for all six.</div></div>
+    <div class="last"><div class="n">04</div><div class="t">Test once</div><div class="d">Best run is refit on Train + Validation and scored a single time on Test.</div></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide mid">
+  <div class="run"><span>The contenders</span><b>All from MEALPY</b></div>
+  <h2>Six algorithms published between 2023 and 2025</h2>
+  <div class="algos">
+    <div><span class="name c-SBOA">SBOA</span><span class="yr">2024</span><div class="what">Secretary birds hunting snakes and escaping predators</div></div>
+    <div><span class="name c-MGOA">MGOA</span><span class="yr">2025</span><div class="what">Merchants competing for customers in a market</div></div>
+    <div><span class="name c-CrayfishOA">CrayfishOA</span><span class="yr">2023</span><div class="what">Crayfish escaping heat, competing for caves and foraging</div></div>
+    <div><span class="name c-GMO">GMO</span><span class="yr">2023</span><div class="what">A weighted geometric mean of the population's fitness guides each move</div></div>
+    <div><span class="name c-KOA">KOA</span><span class="yr">2023</span><div class="what">Planets orbiting the Sun, following Kepler's laws and gravity</div></div>
+    <div><span class="name c-RIME">RIME</span><span class="yr">2023</span><div class="what">The way soft and hard rime ice grows on surfaces</div></div>
+  </div>
+  <p class="small muted" style="margin-top:22px">Each one is used as the library implements it, with its default control parameters.</p>
+</section>
+
+<!-- 6 to 11: one slide per algorithm, generated by build.py -->
+{{ALGO_SLIDES}}
+
+<!-- 7 -->
+<section class="slide">
+  <div class="run"><span>Results</span><b>10 runs each, validation fitness</b></div>
+  <h2>KOA had the best average and the smallest spread. GMO found the single best setting.</h2>
+  {{PERF_TABLE}}
+  <p class="foot">Fitness = 1 &minus; validation F1-Macro, lower is better. Best value in each column underlined. Run times come from different machines (Kaggle, Colab, two laptops).</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="run"><span>Results</span><b>Every run, every algorithm</b></div>
+  <h2>All ten KOA runs landed within 0.0017 of each other. RIME's runs spread over 0.0083.</h2>
+  {{CHART_DOTS}}
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="run"><span>Convergence</span><b>Mean of 10 runs</b></div>
+  <h2>Most of the gain comes in the first 300 evaluations. KOA and GMO keep improving after the others stall.</h2>
+  {{CHART_CONVERGENCE}}
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="run"><span>Convergence</span><b>Speed against quality</b></div>
+  <div class="row">
+    <div class="col">{{CHART_SPEED}}</div>
+    <div class="narrow" style="flex-basis:360px">
+      <h2 style="font-size:32px">Converging fast did not mean converging well.</h2>
+      <p class="small">CrayfishOA, RIME and SBOA reach 90% of their improvement first and finish with the worst averages.</p>
+      <p class="small">GMO and MGOA take the longest and still finish near the top. KOA sits between them in speed and is best on average.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="run"><span>Final test</span><b>Best run of each algorithm, scored once</b></div>
+  <div class="row">
+    <div class="col">
+      <h2 style="font-size:32px">On unseen data, five of six beat their baseline. KOA gained the most.</h2>
+      {{CHART_TEST}}
+    </div>
+    <div class="narrow" style="flex-basis:300px;padding-top:6px">
+      <h3>Chosen settings</h3>
+      {{PARAMS_TABLE}}
+      <p class="small muted" style="margin-top:16px">Bars: Test F1-Macro. Dashed line: that member's baseline. CrayfishOA lost {{CRAY_TEST_DELTA}} F1.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="run"><span>Statistics</span><b>Wilcoxon signed-rank, Holm-corrected</b></div>
+  <div class="row">
+    <div class="col">{{CHART_MATRIX}}</div>
+    <div class="narrow" style="flex-basis:400px">
+      <h2 style="font-size:32px">Only {{N_SIG}} of 15 differences survive correction.</h2>
+      <p class="small">Runs are paired by seed. Each cell shows the Holm-adjusted p-value and who won more seeds. Filled cells are significant at 0.05.</p>
+      <p class="small">KOA beats SBOA and CrayfishOA, and GMO beats CrayfishOA, on all ten seeds. KOA against GMO is a tie (p = 1.000).</p>
+      <p class="small muted">Friedman: &chi;&sup2; = {{FRIEDMAN_CHI}}, p = {{FRIEDMAN_P}}. Mean ranks: {{RANKS}}.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide mid">
+  <div class="run"><span>Discussion</span><b>Why the ranking looks like this</b></div>
+  <h2>The leaders keep exploiting late. The others lose their budget in different ways.</h2>
+  <div class="three">
+    <div><div class="t">KOA and GMO refine late</div><p>KOA's elitism and pull toward the Sun, and GMO's guidance by the fittest members, keep producing small gains past evaluation 900. Rounding to integers creates flat plateaus, and patient exploitation crosses them.</p></div>
+    <div><div class="t">SBOA runs out of iterations</div><p>In MEALPY, SBOA evaluates its population twice per iteration. Under the 1,530-evaluation cap it finishes 25 of its 50 iterations and never reaches its final, exploiting phase.</p></div>
+    <div><div class="t">CrayfishOA gets stuck in a corner</div><p>Its feeding update clips many candidates to the lower bound of every setting. On average 42.5% of its evaluations were the same configuration: 50 trees, depth 3, split 2, leaf 1.</p></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide mid">
+  <div class="run"><span>Limitations</span><b>What to keep in mind</b></div>
+  <h2>The comparison is fair on fitness. It is weaker on time and on small gaps.</h2>
+  <ul class="plain" style="max-width:1000px">
+    <li><em>Different machines.</em> Kaggle, Colab and two laptops, with scikit-learn 1.6.1 to 1.10.0. Run times only compare within one machine.</li>
+    <li><em>One hold-out split.</em> No cross-validation, to keep a run at 1,530 fits. A gap of 0.0017 in F1 is one or two apples out of about 600.</li>
+    <li><em>Ten runs per algorithm.</em> The Wilcoxon test has little power at that size, and Holm over 15 pairs is strict.</li>
+    <li><em>Validation gains shrink on Test.</em> Settings chosen on one validation sample carry some selection bias, which the single Test score exposes.</li>
+  </ul>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <div class="run"><span>Conclusion</span><b>Answers</b></div>
+  <h2>KOA and GMO are the strongest. The data cannot separate them.</h2>
+  <div class="verdict">
+    <div class="k c-KOA">KOA</div><div>Best average fitness (<span class="num">{{KOA_AVG}}</span>), most stable (std <span class="num">{{KOA_STD}}</span>), best Test F1 (<span class="num">{{KOA_TEST}}</span>), best Friedman rank.</div>
+    <div class="k c-GMO">GMO</div><div>Best single solution (<span class="num">{{GMO_BEST}}</span>). Statistically tied with KOA.</div>
+    <div class="k">SBOA, MGOA, RIME</div><div>Mid-table. All three found the same region, about 195 trees at depth 15.</div>
+    <div class="k c-CrayfishOA">CrayfishOA</div><div>Fastest to converge, worst average, and the only one below its baseline on Test.</div>
+  </div>
+  <p class="foot">Code, data and every table: <span class="num">github.com/3idey/apple-quality-rf-metaheuristics</span></p>
+</section>
+
+</main>
+<div class="bar" id="bar"></div>
+<div class="hint">&larr; &rarr; to move &middot; F for full screen</div>
+<script>
+(function () {
+  var deck = document.getElementById("deck");
+  var slides = Array.prototype.slice.call(deck.querySelectorAll(".slide"));
+  var bar = document.getElementById("bar");
+  var i = 0;
+  slides.forEach(function (s, k) {
+    var p = document.createElement("div");
+    p.className = "page";
+    p.textContent = (k + 1) + " / " + slides.length;
+    s.appendChild(p);
+  });
+  function fit() {
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    deck.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+    bar.style.width = ((i + 1) / slides.length * 100) + "%";
+    if (location.hash !== "#" + (i + 1)) history.replaceState(null, "", "#" + (i + 1));
+  }
+  document.addEventListener("keydown", function (e) {
+    var k = e.key;
+    if (k === "ArrowRight" || k === "PageDown" || k === " ") { e.preventDefault(); show(i + 1); }
+    else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); show(i - 1); }
+    else if (k === "Home") show(0);
+    else if (k === "End") show(slides.length - 1);
+    else if (k === "f" || k === "F") {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen();
+    }
+  });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("a")) return;
+    show(e.clientX > window.innerWidth / 2 ? i + 1 : i - 1);
+  });
+  var tx = null;
+  document.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+    tx = null;
+  });
+  window.addEventListener("resize", fit);
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>
