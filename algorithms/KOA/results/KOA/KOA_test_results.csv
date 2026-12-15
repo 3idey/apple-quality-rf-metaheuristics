@@ -1,0 +1,2 @@
+Algorithm,Selected Run,Test Accuracy,Test F1-Macro,n_estimators,max_depth,min_samples_split,min_samples_leaf
+KOA,2,0.8733333333333333,0.8731628077748974,111,29,7,1

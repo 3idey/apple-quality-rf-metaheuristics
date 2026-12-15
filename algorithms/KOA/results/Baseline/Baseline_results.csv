@@ -1,0 +1,2 @@
+Algorithm,Validation F1-Macro,Validation Accuracy,Fitness,Execution Time,Test Accuracy,Test F1-Macro,n_estimators,max_depth,min_samples_split,min_samples_leaf
+Baseline,0.8602139819245083,0.8602329450915142,0.13978601807549174,0.932661601999996,0.8633333333333333,0.8631143162393162,200,11,5,3

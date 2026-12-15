@@ -1,0 +1,2 @@
+Algorithm,Best Run,Best Seed,Best Fitness,Best Validation F1-Macro,Best Validation Accuracy,n_estimators,max_depth,min_samples_split,min_samples_leaf
+RIME,1,42,0.1216832291061839,0.8783167708938161,0.8783333333333333,195,15,3,1

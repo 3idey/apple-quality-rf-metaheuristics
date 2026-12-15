@@ -1,0 +1,2 @@
+Algorithm,Best Fitness,Average Fitness,Worst Fitness,Std Fitness,Average Validation F1-Macro,Average Validation Accuracy,Average Execution Time,Average Function Evaluations
+KOA,0.1214642262895174,0.12229743438753922,0.1231366425233126,0.0008782816508957255,0.8777025656124607,0.8777038269550749,946.6141372072,1530.0

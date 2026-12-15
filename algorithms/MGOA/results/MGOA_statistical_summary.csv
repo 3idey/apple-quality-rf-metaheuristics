@@ -1,0 +1,2 @@
+Algorithm,Best,Average,Worst,Std,Average Validation F1-Macro,Average Validation Accuracy,Average Execution Time,Average Function Evaluations
+MGOA,0.121683,0.123843,0.125017,0.001576,0.876157,0.876167,1650.822486,1530.0

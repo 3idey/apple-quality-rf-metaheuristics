@@ -1,0 +1,2 @@
+Algorithm,Best Run,Best Seed,Best Fitness,Best Validation F1-Macro,Best Validation Accuracy,n_estimators,max_depth,min_samples_split,min_samples_leaf
+SBOA,2,100,0.1216832291,0.8783167709,0.8783333333,195,15,3,1

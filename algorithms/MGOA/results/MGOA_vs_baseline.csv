@@ -1,0 +1,5 @@
+Metric,Baseline RF,MGOA (best solution),Difference (MGOA - Baseline)
+Validation F1-Macro,0.86165,0.87832,0.01667
+Validation Accuracy,0.86167,0.87833,0.01667
+Test F1-Macro,0.86649,0.86817,0.00168
+Test Accuracy,0.86667,0.86833,0.00167

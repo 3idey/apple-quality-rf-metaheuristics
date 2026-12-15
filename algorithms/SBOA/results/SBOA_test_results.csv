@@ -1,0 +1,2 @@
+Algorithm,Selected Run,Test Accuracy,Test F1-Macro,n_estimators,max_depth,min_samples_split,min_samples_leaf
+SBOA,2,0.8683333333,0.8682011684,195,15,3,1

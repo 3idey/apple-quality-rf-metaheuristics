@@ -1,0 +1,2 @@
+Algorithm,Best Run,Best Seed,Best Fitness,Best Validation F1-Macro,Best Validation Accuracy,n_estimators,max_depth,min_samples_split,min_samples_leaf
+KOA,2,100,0.1214642262895174,0.8785357737104825,0.8785357737104825,111,29,7,1

@@ -1,0 +1,2 @@
+Algorithm,Selected Run,Test Accuracy,Test F1-Macro,n_estimators,max_depth,min_samples_split,min_samples_leaf
+RIME,1,0.8683333333333333,0.8682011683938615,195,15,3,1

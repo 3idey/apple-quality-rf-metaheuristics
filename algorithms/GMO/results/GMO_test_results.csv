@@ -1,0 +1,2 @@
+Algorithm,Selected Run,Test Accuracy,Test F1-Macro,n_estimators,max_depth,min_samples_split,min_samples_leaf
+GMO,6,0.87,0.8698553948832035,98,22,7,1

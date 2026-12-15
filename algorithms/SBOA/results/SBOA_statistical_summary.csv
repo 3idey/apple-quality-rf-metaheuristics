@@ -1,0 +1,2 @@
+Algorithm,Best,Average,Worst,Std,Average Validation F1-Macro,Average Validation Accuracy,Average Execution Time,Average Function Evaluations
+SBOA,0.1216832291,0.12417577087000001,0.1250170162,0.0014129766977652358,0.87582422913,0.8758333333299999,315.85478,1530.0

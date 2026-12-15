@@ -1,0 +1,10 @@
+Item,Value
+Python,3.13.18
+MEALPY,3.1.0
+scikit-learn,1.6.1
+NumPy,2.1.3
+Pandas,2.3.3
+OS,Linux-6.18.55+-x86_64-with-glibc2.39
+CPU,Intel(R) Xeon(R) CPU @ 2.20GHz
+CPU cores (logical),4
+RAM (GB),31.3

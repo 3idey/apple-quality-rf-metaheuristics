@@ -1,0 +1,2 @@
+Algorithm,n_estimators,max_depth,min_samples_split,min_samples_leaf,Validation F1-Macro,Validation Accuracy,Fitness,Execution Time,Test F1-Macro,Test Accuracy
+Baseline RF,200,11,5,3,0.8602139819245083,0.8602329450915142,0.13978601807549174,2.4496030807495117,0.8631143162393162,0.8633333333333333

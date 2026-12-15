@@ -1,0 +1,2 @@
+Algorithm,Best Run,Best Seed,Best Fitness,Best Validation F1-Macro,Best Validation Accuracy,n_estimators,max_depth,min_samples_split,min_samples_leaf
+GMO,6,789,0.11980066445182724,0.8801993355481728,0.8801996672212978,98,22,7,1
