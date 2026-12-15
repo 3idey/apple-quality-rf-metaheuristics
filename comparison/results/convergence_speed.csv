@@ -1,6 +1,6 @@
-Algorithm,Evals to 50% of improvement,Evals to 90% of improvement,Evals to 100% (last improvement),Source
-SBOA,31.4,365.8,796.9,computed from convergence history
-MGOA,43.4,755.3,1172.7,MGOA convergence analysis table
-RIME,27.5,328.2,676.5,computed from convergence history
-GMO,96.7,753.6,1029.5,computed from convergence history
-KOA,65.8,542.0,935.7,computed from convergence history
+Algorithm,Evals to 50% of improvement,Evals to 90% of improvement,Evals to 100% (last improvement)
+SBOA,31.4,365.8,796.9
+MGOA,43.4,755.3,1172.7
+RIME,27.5,328.2,676.5
+GMO,96.7,753.6,1029.5
+KOA,65.8,542.0,935.7

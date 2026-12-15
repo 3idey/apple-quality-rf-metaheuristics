@@ -29,9 +29,9 @@ ALGOS = ["SBOA", "MGOA", "RIME", "GMO", "KOA"]
 SEEDS = [42, 100, 123, 202, 456, 789, 1010, 2024, 3030, 4040]
 BUDGET = 1530
 ALPHA = 0.05
-# MGOA's results are stored with 6 decimals. Rounding every algorithm to the
-# same precision before the paired tests keeps equal values equal, so they
-# count as ties instead of tiny differences.
+# SBOA's results file stores 10 decimals and the others store 16. Rounding
+# every algorithm to the same precision before the paired tests keeps equal
+# values equal, so they count as ties instead of tiny differences.
 DECIMALS = 6
 HP = ["n_estimators", "max_depth", "min_samples_split", "min_samples_leaf"]
 COLORS = dict(SBOA="#1f77b4", MGOA="#ff7f0e", RIME="#2ca02c", GMO="#d62728", KOA="#9467bd")
@@ -45,7 +45,7 @@ RESULT_FILES = {
 }
 BASELINE_FILES = {
     "SBOA": "SBOA/results/Baseline_results.csv",
-    "MGOA": None,  # only in the report: see MGOA_vs_baseline.csv
+    "MGOA": "MGOA/results/Baseline_results.csv",
     "RIME": "RIME/results/Baseline_results.csv",
     "GMO": "GMO/results/Baseline_results.csv",
     "KOA": "KOA/results/Baseline/Baseline_results.csv",
@@ -77,12 +77,6 @@ def load_tests() -> pd.DataFrame:
 def load_baselines() -> pd.DataFrame:
     rows = []
     for algo in ALGOS:
-        if BASELINE_FILES[algo] is None:
-            vb = pd.read_csv(ALGO_DIR / "MGOA/results/MGOA_vs_baseline.csv").set_index("Metric")["Baseline RF"]
-            rows.append({"Algorithm": algo, "Validation F1-Macro": vb["Validation F1-Macro"],
-                         "Validation Accuracy": vb["Validation Accuracy"],
-                         "Test F1-Macro": vb["Test F1-Macro"], "Test Accuracy": vb["Test Accuracy"]})
-            continue
         b = pd.read_csv(ALGO_DIR / BASELINE_FILES[algo]).iloc[0]
         rows.append({"Algorithm": algo, **{k: b[k] for k in
                      ["Validation F1-Macro", "Validation Accuracy", "Test F1-Macro", "Test Accuracy"]}})
@@ -90,12 +84,10 @@ def load_baselines() -> pd.DataFrame:
 
 
 def load_histories() -> dict:
-    """Best-so-far fitness per run, shape (10, BUDGET), for every algorithm with a history file."""
+    """Best-so-far fitness per run, shape (10, BUDGET)."""
     out = {}
     for algo in ALGOS:
         path = ALGO_DIR / RESULT_FILES[algo] / f"{algo}_convergence_history.csv"
-        if not path.exists():
-            continue
         h = pd.read_csv(path).sort_values(["Run", "Evaluation Number"])
         out[algo] = np.vstack([g["Current Best Fitness"].to_numpy() for _, g in h.groupby("Run")])
     return out
@@ -213,17 +205,11 @@ def main():
     # Convergence speed: same definition for every algorithm
     speed = []
     for algo in ALGOS:
-        if algo in hist:
-            s = convergence_speed(hist[algo])
-            source = "computed from convergence history"
-        else:
-            s = pd.read_csv(ALGO_DIR / "MGOA/results/MGOA_convergence_analysis.csv").iloc[:, 3:6]
-            source = "MGOA convergence analysis table"
-        row = s.mean().round(1).to_dict()
-        row.update({"Algorithm": algo, "Source": source})
+        row = convergence_speed(hist[algo]).mean().round(1).to_dict()
+        row["Algorithm"] = algo
         speed.append(row)
     speed = pd.DataFrame(speed)[["Algorithm", "Evals to 50% of improvement", "Evals to 90% of improvement",
-                                 "Evals to 100% (last improvement)", "Source"]]
+                                 "Evals to 100% (last improvement)"]]
     speed.to_csv(OUT / "convergence_speed.csv", index=False)
 
     # Mean best-so-far fitness at checkpoints

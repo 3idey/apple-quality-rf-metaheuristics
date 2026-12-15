@@ -58,12 +58,10 @@ comparison/figures/                 the five required figures
 | | Notebook | Report |
 |---|---|---|
 | SBOA | `SBOA_Algorithm.ipynb` | `SBOA_Report.docx` |
-| MGOA | not included | `MGOA_Report.docx` |
+| MGOA | `MGOA_Algorithm.ipynb` | `MGOA_Report.docx` |
 | RIME | `RIME_Algorithm.ipynb` | `RIME_Results_Report.docx` |
 | GMO | `GMO_Random_Forest.ipynb` | `GMO_Report.docx` |
 | KOA | `KOA_Optimization.ipynb` and `shared_setup.py` | `report/KOA_Literature_Review.md`, `report/KOA_Results_Analysis.md` |
-
-MGOA has a convergence analysis table and a convergence plot in place of a per-evaluation history file.
 
 ## Results
 
@@ -95,7 +93,7 @@ Fitness is 1 minus Validation F1-Macro, so lower is better. Std is the sample st
 
 ### Table 3: pairwise Wilcoxon signed-rank tests on Validation F1-Macro
 
-Runs are paired by seed and the test is two-sided. Ties (zero differences) are dropped with `zero_method="wilcox"`. Values are rounded to 6 decimals first, the precision of the MGOA results. Holm correction covers the 10 comparisons at alpha = 0.05. "Wins A" counts the seeds where the first algorithm had the higher Validation F1.
+Runs are paired by seed and the test is two-sided. Ties (zero differences) are dropped with `zero_method="wilcox"`. Values are rounded to 6 decimals first, because SBOA's results file stores fewer decimals than the others. Holm correction covers the 10 comparisons at alpha = 0.05. "Wins A" counts the seeds where the first algorithm had the higher Validation F1.
 
 | Pair | Wins A | Wins B | Ties | W statistic | Raw p | Holm p | Significant |
 |---|---|---|---|---|---|---|---|
@@ -128,17 +126,17 @@ The table gives the mean number of evaluations each algorithm needed to reach 50
 | GMO | 96.7 | 753.6 | 1029.5 |
 | KOA | 65.8 | 542.0 | 935.7 |
 
-Mean best-so-far fitness at checkpoints, for the algorithms with a history file:
+Mean best-so-far fitness at checkpoints:
 
-| Evaluation | SBOA | RIME | GMO | KOA |
-|---|---|---|---|---|
-| 30 | 0.13503 | 0.13503 | 0.13445 | 0.13445 |
-| 330 | 0.12634 | 0.12735 | 0.12796 | 0.12596 |
-| 630 | 0.12534 | 0.12568 | 0.12513 | 0.12396 |
-| 930 | 0.12484 | 0.12551 | 0.12463 | 0.12296 |
-| 1530 | 0.12418 | 0.12501 | 0.12280 | 0.12230 |
+| Evaluation | SBOA | MGOA | RIME | GMO | KOA |
+|---|---|---|---|---|---|
+| 30 | 0.13503 | 0.13503 | 0.13503 | 0.13445 | 0.13445 |
+| 330 | 0.12634 | 0.12968 | 0.12735 | 0.12796 | 0.12596 |
+| 630 | 0.12534 | 0.12785 | 0.12568 | 0.12513 | 0.12396 |
+| 930 | 0.12484 | 0.12601 | 0.12551 | 0.12463 | 0.12296 |
+| 1530 | 0.12418 | 0.12384 | 0.12501 | 0.12280 | 0.12230 |
 
-RIME and SBOA improve quickly and then stall around 0.125, which looks like premature convergence. KOA leads from about evaluation 330 and keeps improving. GMO starts slowest: it needs the most evaluations to reach 50% of its improvement and has the worst mean at evaluation 330. It keeps finding better solutions until the budget runs out, and it produced the best single solution.
+RIME and SBOA improve quickly and then stall around 0.125, which looks like premature convergence. KOA leads from about evaluation 330 and keeps improving. MGOA is the slowest in the middle of the search, with the worst mean from evaluation 330 to 930, but its last improvement comes latest (1,173 evaluations on average) and it finishes ahead of SBOA and RIME. GMO needs the most evaluations to reach 50% of its improvement. It keeps finding better solutions until the budget runs out, and it produced the best single solution.
 
 ### Figures
 
@@ -146,9 +144,7 @@ RIME and SBOA improve quickly and then stall around 0.125, which looks like prem
 |---|---|
 | ![Convergence](comparison/figures/fig1_convergence_curves.png) | ![Boxplot](comparison/figures/fig2_fitness_boxplot.png) |
 | ![Time](comparison/figures/fig3_execution_time.png) | ![Validation F1](comparison/figures/fig4_validation_f1.png) |
-| ![Test](comparison/figures/fig5_test_accuracy_f1.png) | ![MGOA convergence](algorithms/MGOA/results/MGOA_convergence_curve.png) |
-
-The last figure is the MGOA member's own convergence plot.
+| ![Test](comparison/figures/fig5_test_accuracy_f1.png) | |
 
 ## Answers to the report questions
 
@@ -164,7 +160,7 @@ The last figure is the MGOA member's own convergence plot.
 
 ## Limitations
 
-The members ran their experiments on different machines. KOA ran on Kaggle (4 cores). GMO and RIME ran on Colab (2 cores), and the MGOA report lists the same Python and NumPy versions as those runs. SBOA ran on a local 12-thread laptop with scikit-learn 1.9.1, while the others used 1.6.1. Execution times are therefore only comparable on the same machine.
+The members ran their experiments on different machines. KOA ran on Kaggle (4 cores). GMO, RIME and MGOA ran on Colab (2 cores). SBOA ran on a local 12-thread laptop with scikit-learn 1.9.1, while the others used 1.6.1. Execution times are therefore only comparable on the same machine.
 
 Each run uses a single hold-out split without cross-validation, which keeps a run at 1,530 forest fits. The results could shift a little with a different split.
 
